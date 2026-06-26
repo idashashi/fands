@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КП — FANDS Agency</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --pink:       #FF9DC8;
+  --pink-mid:   #d45a8a;
+  --pink-dim:   rgba(255,157,200,0.14);
+  --pink-line:  rgba(255,157,200,0.18);
+  --bg:         #000;
+  --card:       rgba(255,255,255,0.04);
+  --card-b:     rgba(255,157,200,0.13);
+  --text:       #ffffff;
+  --muted:      rgba(255,255,255,0.42);
+  --sep:        rgba(255,255,255,0.07);
+  --green:      #5cdb9a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Brand background image ── */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  background: url('./Frame copy.png') center bottom / cover no-repeat;
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 40px 88px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════
+   HEADER
+═══════════════════════════════ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 36px;
+  margin-bottom: 64px;
+  border-bottom: 1px solid var(--sep);
+}
+
+.logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+  /* White-bg logo on dark page: multiply blends white away on dark surrounds */
+  mix-blend-mode: screen;
+}
+
+.header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.header-for {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.header-client {
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: #fff;
+}
+.header-client-desc {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.header-right {
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  font-weight: 500;
+}
+.header-right .valid {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink);
+  background: var(--pink-dim);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero { margin-bottom: 80px; }
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+  color: #fff;
+  margin-bottom: 22px;
+}
+.hero h1 em { color: var(--pink); font-style: normal; }
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 460px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════
+   SECTION LABEL
+═══════════════════════════════ */
+.sec {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sec::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sep);
+}
+
+/* ═══════════════════════════════
+   STAGE
+═══════════════════════════════ */
+.stage { margin-bottom: 56px; }
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.stage-num {
+  width: 30px; height: 30px;
+  border: 1.5px solid var(--pink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800;
+  color: var(--pink); flex-shrink: 0;
+}
+.stage-name {
+  font-size: 16px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #fff;
+}
+
+/* ═══════════════════════════════
+   SERVICE CARD
+═══════════════════════════════ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  border-radius: 16px;
+  padding: 26px 28px 22px;
+  margin-bottom: 10px;
+  transition: border-color .25s, background .25s;
+}
+.card:hover {
+  border-color: rgba(255,157,200,0.32);
+  background: rgba(255,255,255,0.055);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.card-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  line-height: 1.3;
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.card-price {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--pink);
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.card-price.free {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+  background: rgba(92,219,154,0.10);
+  border: 1px solid rgba(92,219,154,0.25);
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+.col-t {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 10px;
+}
+.col-list { list-style: none; }
+.col-list li {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  padding: 3.5px 0 3.5px 16px;
+  position: relative;
+  line-height: 1.55;
+}
+.col-list li::before {
+  content: '·';
+  position: absolute; left: 0;
+  color: var(--pink);
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sep);
+}
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+.tp {
+  background: var(--pink-dim);
+  border: 1px solid var(--pink-line);
+  color: var(--pink);
+}
+.tg {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--sep);
+  color: var(--muted);
+}
+
+/* ═══════════════════════════════
+   SUBTOTAL ROW
+═══════════════════════════════ */
+.subtotal {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 26px;
+  border: 1px solid var(--pink-line);
+  background: var(--pink-dim);
+  border-radius: 10px;
+  margin-top: 6px;
+}
+.subtotal-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.subtotal-val {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--pink);
+  letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════
+   GANTT CHART
+═══════════════════════════════ */
+.gantt-wrap {
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.gantt {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Column widths */
+.gantt .col-name  { width: 210px; }
+.gantt .col-price { width: 80px; }
+.gantt .col-week  { } /* flex */
+
+/* Month header row */
+.gantt-months th {
+  padding: 11px 6px;
+  background: rgba(255,157,200,0.07);
+  border-bottom: 1px solid var(--sep);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--pink);
+}
+.gantt-months .th-left {
+  background: transparent;
+  border-right: 1px solid var(--sep);
+  text-align: left;
+  padding-left: 16px;
+  font-size: 9px;
+  color: rgba(255,255,255,0.2);
+}
+
+/* Week header row */
+.gantt-weeks th {
+  padding: 8px 4px;
+  background: rgba(0,0,0,0.35);
+  border-bottom: 1px solid var(--sep);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+}
+.gantt-weeks .th-left {
+  background: transparent;
+  border-right: 1px solid var(--sep);
+  text-align: left;
+  padding-left: 16px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+
+/* Stage row */
+.g-stage td {
+  padding: 8px 16px;
+  background: rgba(255,157,200,0.07);
+  border-bottom: 1px solid var(--sep);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+/* Task row */
+.g-task td {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+}
+.g-task:last-child td { border-bottom: none; }
+.g-task:hover td { background: rgba(255,255,255,0.02); }
+
+.g-name {
+  padding: 14px 16px;
+  border-right: 1px solid var(--sep);
+}
+.g-name-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.35;
+}
+.g-name-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.g-price {
+  padding: 14px 12px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pink);
+  border-right: 1px solid var(--sep);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.g-price.gf {
+  color: var(--green);
+  font-size: 10px;
+}
+
+/* ── Week cell ── */
+.g-week {
+  position: relative;
+  height: 52px;
+  border-right: 1px solid rgba(255,255,255,0.04);
+  overflow: visible;
+}
+.g-week:last-child { border-right: none; }
+
+/* bar inside week cell */
+.bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+  background: linear-gradient(90deg, #FF9DC8 0%, #d45a8a 100%);
+  left: 0; right: 0;
+  box-shadow: 0 0 10px rgba(255,100,160,0.35);
+}
+.bar.b-start { left: 8px; border-radius: 7px 0 0 7px; }
+.bar.b-end   { right: 8px; border-radius: 0 7px 7px 0; }
+.bar.b-full  { }
+.bar.b-solo  { left: 8px; right: 50%; border-radius: 7px; }
+
+/* ═══════════════════════════════
+   GRAND TOTAL
+═══════════════════════════════ */
+.grand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36px 44px;
+  border: 1px solid var(--pink-line);
+  background: rgba(255,157,200,0.04);
+  border-radius: 18px;
+  margin-bottom: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.grand::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: -60px;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(255,157,200,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+.grand-lbl {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.grand-amount {
+  font-size: 60px;
+  font-weight: 900;
+  color: var(--pink);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.grand-right {
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.1;
+}
+.grand-right strong { color: #fff; font-weight: 600; }
+.grand-right .hl {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink);
+  background: var(--pink-dim);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+/* ═══════════════════════════════
+   CONDITIONS
+═══════════════════════════════ */
+.conds { margin-bottom: 60px; }
+.cond {
+  display: flex;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.cond-n {
+  width: 26px; height: 26px;
+  border: 1.5px solid rgba(255,157,200,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800;
+  color: var(--pink);
+  flex-shrink: 0; margin-top: 1px;
+}
+.cond-body {
+  font-size: 13px;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.65;
+}
+.cond-body strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 6px;
+}
+
+/* ═══════════════════════════════
+   NEXT STEPS
+═══════════════════════════════ */
+.steps {
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 26px;
+  border-bottom: 1px solid var(--sep);
+}
+.step:last-child { border-bottom: none; }
+.step-ico {
+  font-size: 20px;
+  width: 38px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.step-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #fff;
+}
+.step-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════
+   CONTACTS
+═══════════════════════════════ */
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 52px;
+}
+.contact {
+  background: var(--card);
+  border: 1px solid var(--card-b);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.contact-lbl {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 6px;
+}
+.contact-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+.contact-val a { color: var(--pink); text-decoration: none; }
+.contact-val a:hover { text-decoration: underline; }
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer {
+  text-align: center;
+  padding-top: 32px;
+  border-top: 1px solid var(--sep);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.18);
+}
+footer span { color: var(--pink); }
+
+.hr { height: 1px; background: var(--sep); margin: 56px 0; }
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media (max-width: 720px) {
+  .page { padding: 32px 18px 60px; }
+  .hero h1 { font-size: 36px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .grand { flex-direction: column; gap: 24px; padding: 28px; }
+  .grand-right { text-align: left; }
+  .contacts { grid-template-columns: 1fr; }
+  .header { flex-direction: column; gap: 14px; }
+  .header-right { text-align: left; }
+  .gantt-wrap { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <header class="header">
+    <div class="logo">
+      <img src="./FANDS copy.png" alt="FANDS" onerror="this.parentElement.innerHTML='<span style=\'font-size:38px;font-weight:900;font-style:italic;letter-spacing:0.10em;color:#FF9DC8\'>FANDS</span>'">
+    </div>
+    <div class="header-center">
+      <div class="header-for">Для</div>
+      <div class="header-client">MLpike</div>
+      <div class="header-client-desc">Александр Ермоленко · Основатель<br>Автоматизация бизнеса с помощью AI</div>
+    </div>
+    <div class="header-right">
+      Коммерческое предложение<br>
+      25 июня 2026<br>
+      <span class="valid">Актуально до 31.07.2026</span>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="eyebrow">Коммерческое предложение</div>
+    <h1>Таймлайн<br>и <em>стоимость</em><br>этапов проекта</h1>
+    <p class="hero-sub">Маркетинговые исследования и Go-to-Market стратегия — от аналитики до готовой коммуникационной матрицы.</p>
+  </section>
+
+  <!-- ══════════════════════════════
+       ЭТАП 1
+  ══════════════════════════════ -->
+  <div class="sec">Этап 1 — Исследования</div>
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">1</div>
+      <div class="stage-name">Исследования</div>
+    </div>
+
+    <!-- 1.1 Брифинг -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Стратегический брифинг и дискавери</div>
+          <div class="card-sub">Брифинг · Постановка задачи · Гипотезное поле</div>
+        </div>
+        <div class="card-price free">✓ Включено</div>
+      </div>
+      <div class="card-grid">
+        <div>
+          <div class="col-t">Состав работ</div>
+          <ul class="col-list">
+            <li>Установочная сессия с командой бренда (до 2 ч)</li>
+            <li>Фиксация бизнес-целей и KPI</li>
+            <li>Согласование объёма работ и критериев успеха</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-t">Результаты</div>
+          <ul class="col-list">
+            <li>Заполненный бриф проекта</li>
+            <li>Зафиксированные цели и KPI</li>
+            <li>База вводных данных для стратегии</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tp">1 к.д.</span>
+        <span class="tag tg">СМО · маркетолог · проджект</span>
+        <span class="tag tg">PDF / Презентация</span>
+      </div>
+    </div>
+
+    <!-- 1.2 Исследование рынка -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Исследование рынка, категории и конкурентов</div>
+          <div class="card-sub">Конкурентный анализ (до 10) · SWOT · Сегментация · JTBD</div>
+        </div>
+        <div class="card-price">€5 500</div>
+      </div>
+      <div class="card-grid">
+        <div>
+          <div class="col-t">Состав работ</div>
+          <ul class="col-list">
+            <li>Анализ индустрии, ниши и материалов заказчика</li>
+            <li>Конкурентный анализ: SWOT, нарратив, лучшие практики</li>
+            <li>Сегментация аудитории и определение JTBD</li>
+            <li>Анализ 5–10 отраслевых исследований (Statista, McKinsey и др.)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-t">Результаты</div>
+          <ul class="col-list">
+            <li>Отчет об исследовании рынка с интерпретацией</li>
+            <li>Аудит аккаунта и конкурентный анализ</li>
+            <li>Цели и рассчитанные KPI проекта</li>
+            <li>2 итерации правок</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tp">7–14 к.д.</span>
+        <span class="tag tg">СМО · стратег · исследователь · проджект</span>
+        <span class="tag tg">DOC или PDF</span>
+      </div>
+    </div>
+
+    <!-- 1.3 CustDev -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Дополнительное исследование ЦА (CustDev)</div>
+          <div class="card-sub">6 глубинных интервью · Барьеры и триггеры · JTBD</div>
+        </div>
+        <div class="card-price">€2 000</div>
+      </div>
+      <div class="card-grid">
+        <div>
+          <div class="col-t">Состав работ</div>
+          <ul class="col-list">
+            <li>6 глубинных интервью: клиенты, потенциальные, «отказники»</li>
+            <li>Анализ факторов принятия решений и барьеров</li>
+            <li>Систематизация инсайтов</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-t">Результаты</div>
+          <ul class="col-list">
+            <li>Отчет по 6 глубинным интервью</li>
+            <li>Карта потребностей, болей и задач (JTBD)</li>
+            <li>Триггеры и мотиваторы для коммуникации</li>
+            <li>Рекомендации по позиционированию</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tp">14 к.д.</span>
+        <span class="tag tg">СМО · маркетолог · проджект</span>
+        <span class="tag tg">DOC или PDF</span>
+      </div>
+    </div>
+
+    <div class="subtotal">
+      <span class="subtotal-lbl">Итого — Этап 1</span>
+      <span class="subtotal-val">€7 500</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       ЭТАП 2
+  ══════════════════════════════ -->
+  <div class="sec">Этап 2 — Go-to-Market Strategy</div>
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">2</div>
+      <div class="stage-name">Go-to-Market Strategy</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="card-name">Разработка маркетинговой и коммуникационной стратегии</div>
+          <div class="card-sub">Позиционирование · Маркетинг-микс · Messaging Framework · AIDA / HANT</div>
+        </div>
+        <div class="card-price">€5 000</div>
+      </div>
+      <div class="card-grid">
+        <div>
+          <div class="col-t">Состав работ</div>
+          <ul class="col-list">
+            <li>Анализ результатов исследований и приоритетных сегментов</li>
+            <li>Формирование позиционирования и конкурентных преимуществ</li>
+            <li>Разработка маркетинг-микса и приоритизация каналов</li>
+            <li>Построение коммуникационной матрицы AIDA / HANT</li>
+            <li>Разработка Messaging Framework бренда</li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-t">Результаты</div>
+          <ul class="col-list">
+            <li>Маркетинговая и коммуникационная стратегия</li>
+            <li>Маркетинг-микс с приоритетными каналами</li>
+            <li>Коммуникационная матрица (сегмент × инсайт × сообщение × канал)</li>
+            <li>Messaging Framework бренда</li>
+            <li>Рекомендации по позиционированию и офферам</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tg">СМО · маркетолог · проджект</span>
+        <span class="tag tg">PDF / Презентация</span>
+      </div>
+    </div>
+
+    <div class="subtotal">
+      <span class="subtotal-lbl">Итого — Этап 2</span>
+      <span class="subtotal-val">€5 000</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       GANTT CHART
+  ══════════════════════════════ -->
+  <div class="hr"></div>
+  <div class="sec">Таймлайн проекта</div>
+
+  <div class="gantt-wrap">
+    <table class="gantt">
+      <colgroup>
+        <col class="col-name">
+        <col class="col-price">
+        <col class="col-week">
+        <col class="col-week">
+        <col class="col-week">
+        <col class="col-week">
+        <col class="col-week">
+        <col class="col-week">
+        <col class="col-week">
+      </colgroup>
+      <thead>
+        <!-- Month row -->
+        <tr class="gantt-months">
+          <th class="th-left" colspan="2">ЗАДАЧА / СТОИМОСТЬ</th>
+          <th colspan="1">ИЮНЬ</th>
+          <th colspan="4">ИЮЛЬ</th>
+          <th colspan="2">АВГУСТ</th>
+        </tr>
+        <!-- Week row -->
+        <tr class="gantt-weeks">
+          <th class="th-left">Название</th>
+          <th class="th-left" style="border-left:none">Цена</th>
+          <th>29.06</th>
+          <th>06.07</th>
+          <th>13.07</th>
+          <th>20.07</th>
+          <th>27.07</th>
+          <th>03.08</th>
+          <th>10.08</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Stage 1 -->
+        <tr class="g-stage"><td colspan="9">ЭТАП 1 — ИССЛЕДОВАНИЯ</td></tr>
+
+        <!-- Брифинг: week 29.06 only -->
+        <tr class="g-task">
+          <td class="g-name">
+            <div class="g-name-text">Стратегический брифинг</div>
+            <div class="g-name-sub">1 к.д.</div>
+          </td>
+          <td class="g-price gf">Вкл.</td>
+          <td class="g-week"><div class="bar b-solo"></div></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+        </tr>
+
+        <!-- Исследование рынка: 30.06 → 18.07 = недели 1–3 -->
+        <tr class="g-task">
+          <td class="g-name">
+            <div class="g-name-text">Исследование рынка и конкурентов</div>
+            <div class="g-name-sub">7–14 к.д.</div>
+          </td>
+          <td class="g-price">€5 500</td>
+          <td class="g-week"><div class="bar b-start"></div></td>
+          <td class="g-week"><div class="bar b-full"></div></td>
+          <td class="g-week"><div class="bar b-end"></div></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+        </tr>
+
+        <!-- CustDev: 30.06 → 18.07 = недели 1–3 -->
+        <tr class="g-task">
+          <td class="g-name">
+            <div class="g-name-text">CustDev — глубинные интервью</div>
+            <div class="g-name-sub">14 к.д.</div>
+          </td>
+          <td class="g-price">€2 000</td>
+          <td class="g-week"><div class="bar b-start"></div></td>
+          <td class="g-week"><div class="bar b-full"></div></td>
+          <td class="g-week"><div class="bar b-end"></div></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+        </tr>
+
+        <!-- Stage 2 -->
+        <tr class="g-stage"><td colspan="9">ЭТАП 2 — GO-TO-MARKET STRATEGY</td></tr>
+
+        <!-- Стратегия: 21.07 → 15.08 = недели 4–7 -->
+        <tr class="g-task">
+          <td class="g-name">
+            <div class="g-name-text">Разработка маркетинговой стратегии</div>
+            <div class="g-name-sub">~3–4 нед.</div>
+          </td>
+          <td class="g-price">€5 000</td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"></td>
+          <td class="g-week"><div class="bar b-start"></div></td>
+          <td class="g-week"><div class="bar b-full"></div></td>
+          <td class="g-week"><div class="bar b-full"></div></td>
+          <td class="g-week"><div class="bar b-end"></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:60px;margin-top:10px">
+    ✦ Старт: 29.06.2026 &nbsp;&nbsp;·&nbsp;&nbsp; Примерное завершение: Август 2026
+  </div>
+
+  <!-- ══ GRAND TOTAL ══ -->
+  <div class="grand">
+    <div>
+      <div class="grand-lbl">Общая стоимость проекта</div>
+      <div class="grand-amount">€12 500</div>
+    </div>
+    <div class="grand-right">
+      <strong>Оплата</strong>&ensp;100% предоплата<br>
+      <strong>Комиссия платёжной системы</strong>&ensp;+2%<br>
+      <strong>Итого с комиссией</strong>&ensp;€12 750<br>
+      <span class="hl">Актуально до 31.07.2026</span>
+    </div>
+  </div>
+
+  <!-- ══ CONDITIONS ══ -->
+  <div class="sec">Ограничения и допущения</div>
+  <div class="conds">
+    <div class="cond">
+      <div class="cond-n">1</div>
+      <div class="cond-body">
+        <strong>Изменения сроков и стоимости</strong>
+        При наступлении внешних или внутренних факторов, не зависящих от сторон, индикативный график и стоимость могут быть скорректированы — изменения согласовываются заранее.
+      </div>
+    </div>
+    <div class="cond">
+      <div class="cond-n">2</div>
+      <div class="cond-body">
+        <strong>Ответственность сторон</strong>
+        При «заморозке» проекта по инициативе Заказчика более чем на 10 к.д. агентство вправе выставить промежуточный акт. При изменении брифа, целей или исходных данных — сроки и стоимость пересматриваются.
+      </div>
+    </div>
+    <div class="cond">
+      <div class="cond-n">3</div>
+      <div class="cond-body">
+        <strong>Обязательные условия для соблюдения сроков</strong>
+        Предоставить бриф и материалы до старта. Назначить контактное лицо (реакция: 1–3 ч в мессенджере, до 24 ч по email). Обратная связь по этапу — в течение 5 рабочих дней; при отсутствии ответа этап считается принятым.
+      </div>
+    </div>
+    <div class="cond">
+      <div class="cond-n">4</div>
+      <div class="cond-body">
+        <strong>Ограничения по объёму доработок</strong>
+        Включены 2 итерации правок в течение 10 рабочих дней после передачи финальной версии. Правки сверх этого — отдельный проект. Кардинальные изменения логики — отдельное задание.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NEXT STEPS ══ -->
+  <div class="hr"></div>
+  <div class="sec">Следующие шаги</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-ico">✍️</div>
+      <div>
+        <div class="step-title">Утверждение КП и подписание договора</div>
+        <div class="step-note">После согласования всех условий</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-ico">💳</div>
+      <div>
+        <div class="step-title">Оплата: 100% предоплата</div>
+        <div class="step-note">На сумму дополнительно начисляется комиссия платёжной системы 2%</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-ico">📋</div>
+      <div>
+        <div class="step-title">Передача исходных данных и брифа</div>
+        <div class="step-note">До официального старта работ</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-ico">🚀</div>
+      <div>
+        <div class="step-title">Старт проекта — 29.06.2026</div>
+        <div class="step-note">Стоимость актуальна до 31.07.2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CONTACTS ══ -->
+  <div class="sec">Контакты</div>
+  <div class="contacts">
+    <div class="contact">
+      <div class="contact-lbl">Юридическое лицо</div>
+      <div class="contact-val">Маркетинговое агентство Fands</div>
+    </div>
+    <div class="contact">
+      <div class="contact-lbl">Контактное лицо</div>
+      <div class="contact-val">Алеся Щербина</div>
+    </div>
+    <div class="contact">
+      <div class="contact-lbl">Telegram</div>
+      <div class="contact-val"><a href="https://t.me/alice0704">@alice0704</a></div>
+    </div>
+    <div class="contact">
+      <div class="contact-lbl">Email</div>
+      <div class="contact-val"><a href="mailto:fandsagency@gmail.com">fandsagency@gmail.com</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>FANDS</span> Agency &nbsp;·&nbsp; Коммерческое предложение &nbsp;·&nbsp; 2026
+  </footer>
+
+</div>
+</body>
+</html>
